@@ -1,0 +1,99 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "wcoflix-downloader"
+version = "1.0.0"
+description = "A modular Python video downloader for WCOFlix.tv with automated browser interaction"
+readme = "README.md"
+license = {file = "LICENSE"}
+requires-python = ">=3.7"
+authors = [
+    {name = "Victor Williams", email = "victor.williams.dev@gmail.com"},
+]
+maintainers = [
+    {name = "Victor Williams", email = "victor.williams.dev@gmail.com"},
+]
+keywords = ["video", "downloader", "anime", "wcoflix", "automation", "playwright"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: End Users/Desktop",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.7",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Multimedia :: Video",
+    "Topic :: Internet :: WWW/HTTP",
+]
+dependencies = [
+    "playwright>=1.40.0",
+    "beautifulsoup4>=4.12.0",
+    "lxml>=4.9.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/Vaporjawn/WCOFlix-Download"
+Repository = "https://github.com/Vaporjawn/WCOFlix-Download"
+Issues = "https://github.com/Vaporjawn/WCOFlix-Download/issues"
+Changelog = "https://github.com/Vaporjawn/WCOFlix-Download/blob/main/CHANGELOG.md"
+
+[project.scripts]
+wcoflix = "wcoflix.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["wcoflix*"]
+
+[tool.setuptools.package-data]
+wcoflix = ["*.txt", "*.md"]
+
+[tool.black]
+line-length = 88
+target-version = ['py37']
+include = '\.pyi?$'
+extend-exclude = '''
+/(
+  # directories
+  \.eggs
+  | \.git
+  | \.hg
+  | \.mypy_cache
+  | \.tox
+  | \.venv
+  | build
+  | dist
+)/
+'''
+
+[tool.isort]
+profile = "black"
+multi_line_output = 3
+line_length = 88
+
+[tool.mypy]
+python_version = "3.7"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true
+disallow_incomplete_defs = true
+check_untyped_defs = true
+disallow_untyped_decorators = true
+no_implicit_optional = true
+warn_redundant_casts = true
+warn_unused_ignores = true
+warn_no_return = true
+warn_unreachable = true
+strict_equality = true
+
+[[tool.mypy.overrides]]
+module = [
+    "playwright.*",
+    "bs4.*",
+]
+ignore_missing_imports = true
